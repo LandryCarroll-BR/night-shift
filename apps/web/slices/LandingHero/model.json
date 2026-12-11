@@ -1,0 +1,82 @@
+{
+  "id": "landing_hero",
+  "name": "Landing Hero",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Title",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "video": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Video"
+          },
+          "type": "Link"
+        },
+        "poster": {
+          "config": {
+            "label": "Poster"
+          },
+          "type": "Image"
+        },
+        "aside_image": {
+          "config": {
+            "label": "Aside Image"
+          },
+          "type": "Image"
+        },
+        "description": {
+          "config": {
+            "label": "Description",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "tagline": {
+          "config": {
+            "label": "Tagline",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "social": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Social"
+          },
+          "type": "Link"
+        },
+        "primary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Primary Action"
+          },
+          "type": "Link"
+        },
+        "secondary_action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Secondary Action"
+          },
+          "type": "Link"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

@@ -5,7 +5,23 @@
     "Main": {
       "slices": {
         "config": {
-          "choices": {}
+          "choices": {
+            "landing_hero": {
+              "type": "SharedSlice"
+            },
+            "promo": {
+              "type": "SharedSlice"
+            },
+            "events_and_features": {
+              "type": "SharedSlice"
+            },
+            "reviews": {
+              "type": "SharedSlice"
+            },
+            "contact": {
+              "type": "SharedSlice"
+            }
+          }
         },
         "fieldset": "Slice Zone",
         "type": "Slices"

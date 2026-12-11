@@ -1,0 +1,29 @@
+{
+  "format": "custom",
+  "id": "review",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "quote": {
+        "config": {
+          "label": "Quote"
+        },
+        "type": "Text"
+      },
+      "attribution": {
+        "config": {
+          "label": "Attribution"
+        },
+        "type": "Text"
+      }
+    }
+  },
+  "label": "Review",
+  "repeatable": true,
+  "status": true
+}

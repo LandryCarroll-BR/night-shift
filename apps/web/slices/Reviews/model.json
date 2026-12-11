@@ -1,0 +1,55 @@
+{
+  "id": "reviews",
+  "name": "Reviews",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Title",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "description": {
+          "config": {
+            "label": "Description",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "review_items": {
+          "config": {
+            "fields": {
+              "review": {
+                "config": {
+                  "customtypes": [
+                    {
+                      "fields": [
+                        "quote",
+                        "attribution"
+                      ],
+                      "id": "review"
+                    }
+                  ],
+                  "label": "Review",
+                  "select": "document"
+                },
+                "type": "Link"
+              }
+            },
+            "label": "Review Items"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

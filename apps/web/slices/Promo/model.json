@@ -1,0 +1,45 @@
+{
+  "id": "promo",
+  "name": "Promo",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Title",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "description": {
+          "config": {
+            "label": "Description",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "action": {
+          "config": {
+            "allowTargetBlank": true,
+            "allowText": true,
+            "label": "Action"
+          },
+          "type": "Link"
+        },
+        "artwork": {
+          "config": {
+            "label": "Artwork"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

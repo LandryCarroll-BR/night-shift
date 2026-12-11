@@ -1,0 +1,70 @@
+{
+  "id": "events_and_features",
+  "name": "Events and Features",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Title",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "events": {
+          "config": {
+            "fields": {
+              "title": {
+                "config": {
+                  "label": "Title"
+                },
+                "type": "Text"
+              },
+              "image": {
+                "config": {
+                  "label": "Image"
+                },
+                "type": "Image"
+              }
+            },
+            "label": "Events"
+          },
+          "type": "Group"
+        },
+        "features": {
+          "config": {
+            "fields": {
+              "text": {
+                "config": {
+                  "label": "Text"
+                },
+                "type": "Text"
+              },
+              "icon": {
+                "config": {
+                  "label": "Icon",
+                  "options": [
+                    "Heart",
+                    "Music",
+                    "Sparkles",
+                    "Flight"
+                  ]
+                },
+                "type": "Select"
+              }
+            },
+            "label": "Features"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
