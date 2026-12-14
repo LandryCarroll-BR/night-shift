@@ -33,6 +33,8 @@ The contact form creates an item on a monday.com board. Configure these server-s
 
 The item name contains the visitor's first and last name. The event time Text column stores the submitted start and end times together. The configured group receives new items. Keep the token secret and configure all variables in the deployment environment before accepting inquiries.
 
+The form uses Vercel BotID Basic to reject automated submissions before creating an item. BotID requires deployment on Vercel and JavaScript enabled in the visitor's browser. Local development treats requests as human by default; see [Vercel's local testing guidance](https://vercel.com/docs/botid/local-development-behavior) to simulate a bot verdict. On a Vercel preview deployment, submit the form in a browser and confirm the item is created, then check the project's Firewall BotID events. A direct request without the browser challenge should be rejected.
+
 ## Landing page hero video
 
 1. Upload a browser-compatible video file, such as an MP4, to the Prismic media library.

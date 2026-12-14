@@ -1,5 +1,7 @@
 "use server"
 
+import { checkBotId } from "botid/server"
+
 export type ContactState = {
   status: "idle" | "success" | "error"
   message: string
@@ -9,6 +11,24 @@ export async function submitContact(
   _state: ContactState,
   formData: FormData
 ): Promise<ContactState> {
+  try {
+    const verification = await checkBotId({
+      advancedOptions: { checkLevel: "basic" },
+    })
+    if (verification.isBot) {
+      return {
+        status: "error",
+        message: "We couldn’t send your message right now. Please try again later.",
+      }
+    }
+  } catch {
+    console.error("Contact form: BotID verification failed")
+    return {
+      status: "error",
+      message: "We couldn’t send your message right now. Please try again later.",
+    }
+  }
+
   const get = (key: string) => {
     const value = formData.get(key)
     return typeof value === "string" ? value.trim() : ""
