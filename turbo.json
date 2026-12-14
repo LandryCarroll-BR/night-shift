@@ -35,6 +35,7 @@
       "persistent": true
     }
   },
+  "globalEnv": ["NEXT_PUBLIC_GA_MEASUREMENT_ID"],
   "globalPassThroughEnv": [
     "MONDAY_API_TOKEN",
     "MONDAY_BOARD_ID",

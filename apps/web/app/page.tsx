@@ -9,12 +9,74 @@ import { createClient } from "@/lib/prismicio"
 import { components } from "@/slices"
 import LandingFallback from "@/components/landing-fallback"
 import { SiteLogo } from "@/components/site-logo"
+import { LandingSpotlight } from "@/components/landing-spotlight"
+import type { Metadata } from "next"
+import { LandingAnalytics } from "@/components/landing-analytics"
+
+const siteUrl = "https://tooflypartyband.com"
+const defaultTitle = "Too Fly | Louisiana Party Band"
+const defaultDescription =
+  "Too Fly is a Louisiana party band bringing nonstop live music to weddings, corporate events, and celebrations worldwide."
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { page } = await getContent(await getPreviewRef())
+  const title = page?.data.meta_title?.trim() || defaultTitle
+  const description = page?.data.meta_description?.trim() || defaultDescription
+  const image = page?.data.meta_image
+  const images =
+    image && prismic.isFilled.image(image)
+      ? [
+          {
+            url: image.url,
+            width: image.dimensions.width,
+            height: image.dimensions.height,
+            alt: image.alt || "Too Fly party band",
+          },
+        ]
+      : undefined
+
+  return {
+    title,
+    description,
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      url: siteUrl,
+      siteName: "Too Fly",
+      title,
+      description,
+      images,
+    },
+    twitter: {
+      card: images ? "summary_large_image" : "summary",
+      title,
+      description,
+      images,
+    },
+  }
+}
 
 export default function Page() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    name: "Too Fly",
+    url: siteUrl,
+    sameAs: ["https://www.instagram.com/tooflyband/"],
+  }
   return (
-    <Suspense fallback={null}>
-      <Home />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <LandingAnalytics />
+      <Suspense fallback={null}>
+        <Home />
+      </Suspense>
+    </>
   )
 }
 
@@ -33,30 +95,35 @@ async function Home() {
         )
     )
   return (
-    <div id="top" className="min-h-svh bg-landing">
-      <SiteHeader
-        brand={brand}
-        navigation={navigation(settings?.data.navigation)}
-      />
+    <div id="top" className="bg-landing min-h-svh">
+      <LandingSpotlight />
+      <div data-analytics-location="header">
+        <SiteHeader
+          brand={brand}
+          navigation={navigation(settings?.data.navigation)}
+        />
+      </div>
       <main>
         <SliceZone slices={page.data.slices} components={components} />
       </main>
-      <SiteFooter
-        brand={brand}
-        navigation={navigation(settings?.data.footer_navigation)}
-        social={
-          settings && prismic.isFilled.link(settings.data.social) ? (
-            <PrismicLink
-              field={settings.data.social}
-              aria-label={settings.data.social.text || "Instagram"}
-            >
-              <RiInstagramLine aria-hidden="true" />
-            </PrismicLink>
-          ) : null
-        }
-      >
-        © {await getYear()} {settings?.data.footer_text}
-      </SiteFooter>
+      <div data-analytics-location="footer">
+        <SiteFooter
+          brand={brand}
+          navigation={navigation(settings?.data.footer_navigation)}
+          social={
+            settings && prismic.isFilled.link(settings.data.social) ? (
+              <PrismicLink
+                field={settings.data.social}
+                aria-label={settings.data.social.text || "Instagram"}
+              >
+                <RiInstagramLine aria-hidden="true" />
+              </PrismicLink>
+            ) : null
+          }
+        >
+          © {await getYear()} {settings?.data.footer_text}
+        </SiteFooter>
+      </div>
     </div>
   )
 }

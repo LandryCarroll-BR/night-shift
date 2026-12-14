@@ -13,23 +13,25 @@ export default function Promo({
 }: SliceComponentProps<prismic.Content.PromoSlice>) {
   const p = slice.primary
   return (
-    <PromoSection
-      id="about"
-      data-slice-type={slice.slice_type}
-      title={<PrismicRichText field={p.title} />}
-      description={<PrismicRichText field={p.description} />}
-      actions={
-        prismic.isFilled.link(p.action) ? (
-          <PrismicLink
-            field={p.action}
-            className={buttonVariants({
-              size: "lg",
-              variant: "secondary",
-            })}
-          />
-        ) : null
-      }
-      artwork={<LogoArtwork />}
-    />
+    <div data-analytics-location="promo">
+      <PromoSection
+        id="about"
+        data-slice-type={slice.slice_type}
+        title={<PrismicRichText field={p.title} />}
+        description={<PrismicRichText field={p.description} />}
+        actions={
+          prismic.isFilled.link(p.action) ? (
+            <PrismicLink
+              field={p.action}
+              className={buttonVariants({
+                size: "lg",
+                variant: "secondary",
+              })}
+            />
+          ) : null
+        }
+        artwork={<LogoArtwork />}
+      />
+    </div>
   )
 }

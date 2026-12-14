@@ -1,6 +1,7 @@
 "use client"
 
-import { useActionState, useId, useState } from "react"
+import { useActionState, useEffect, useId, useRef, useState } from "react"
+import { sendGAEvent } from "@next/third-parties/google"
 import { submitContact, type ContactState } from "@/app/contact-action"
 import { Button } from "@workspace/ui/components/button"
 import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
@@ -35,6 +36,17 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
   const [state, action, pending] = useActionState(submitContact, initialState)
   const [values, setValues] = useState(empty)
   const formId = useId()
+  const lastReportedState = useRef(state)
+  useEffect(() => {
+    if (state !== lastReportedState.current && state.status !== "idle") {
+      trackContact(
+        state.status === "success"
+          ? "contact_submit_success"
+          : "contact_submit_error"
+      )
+    }
+    lastReportedState.current = state
+  }, [state])
   if (state.status === "success")
     return (
       <div className="mt-10 space-y-4 text-center" role="status">
@@ -88,7 +100,11 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
     </Field>
   )
   return (
-    <form action={action} className="mt-10">
+    <form
+      action={action}
+      className="mt-10"
+      onSubmit={() => trackContact("contact_submit_attempt")}
+    >
       <FieldGroup className="gap-7">
         <div className="grid gap-7 sm:grid-cols-2">
           {field("firstName", "First Name", "text", true)}
@@ -134,4 +150,10 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
       </FieldGroup>
     </form>
   )
+}
+
+function trackContact(event: string) {
+  if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) {
+    sendGAEvent("event", event, { form_name: "contact" })
+  }
 }

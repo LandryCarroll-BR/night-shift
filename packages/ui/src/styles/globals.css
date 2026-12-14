@@ -220,10 +220,39 @@
 }
 
 @utility bg-landing {
-  background: radial-gradient(
-    ellipse at 50% 38%,
-    var(--landing-glow) 0%,
-    var(--landing-background) 72%
-  );
+  isolation: isolate;
+  background: var(--landing-background);
   color: #fafafa;
+}
+
+.landing-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--spotlight-x, -1000px) var(--spotlight-y, -1000px),
+    var(--landing-glow),
+    transparent 80%
+  );
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .landing-spotlight {
+    display: none;
+  }
+}
+
+/* Keep revealed content accessible to keyboard users and without motion. */
+[data-reveal]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

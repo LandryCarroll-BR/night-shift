@@ -13,10 +13,30 @@ import {
 import { cn } from "@workspace/ui/lib/utils"
 import * as React from "react"
 
+const subscribe = () => () => {}
+const getClientSnapshot = () => true
+const getServerSnapshot = () => false
+
 function HeroVideo({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<"video">) {
+  const mounted = React.useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  )
+
+  if (!mounted) {
+    return (
+      <div className={cn("block aspect-video w-full overflow-hidden", className)}>
+        {props.poster && (
+          <img src={props.poster} alt="" className="size-full object-cover" />
+        )}
+      </div>
+    )
+  }
+
   return (
     <VideoPlayer
       className={cn("block aspect-video w-full overflow-hidden", className)}

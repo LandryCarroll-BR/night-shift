@@ -6,6 +6,11 @@ import {
 import { SliceZone } from "@prismicio/react"
 
 import { components } from "../../slices"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+}
 
 export default async function SliceSimulatorPage({
   searchParams,
@@ -15,7 +20,9 @@ export default async function SliceSimulatorPage({
 
   return (
     <SliceSimulator>
-      <SliceZone slices={slices} components={components} />
+      <div className="bg-landing">
+        <SliceZone slices={slices} components={components} />
+      </div>
     </SliceSimulator>
   )
 }

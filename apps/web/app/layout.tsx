@@ -5,6 +5,12 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@workspace/ui/lib/utils"
 import { PrismicPreview } from "@prismicio/next"
 import { repositoryName } from "@/lib/prismicio"
+import type { Metadata } from "next"
+import { GoogleAnalytics } from "@next/third-parties/google"
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://tooflypartyband.com"),
+}
 
 const instrumentSerifHeading = Poppins({
   subsets: ["latin"],
@@ -40,6 +46,9 @@ export default function RootLayout({
         <div className="blink" />
       </body>
       <PrismicPreview repositoryName={repositoryName} />
+      {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+      )}
     </html>
   )
 }

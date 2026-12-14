@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "@workspace/ui/lib/utils"
+import { Reveal } from "@workspace/ui/components/reveal"
 
 type SectionProps = React.ComponentPropsWithoutRef<"section">
 type Slot = React.ReactNode
@@ -61,18 +62,23 @@ function LandingHero({
       className={cn(container, "pt-12 pb-16 lg:pt-20 lg:pb-20", className)}
       {...props}
     >
-      <div className="mb-8 font-heading text-[clamp(3rem,7.5vw,7rem)] leading-[.95] uppercase">
+      <Reveal
+        immediate
+        className="mb-8 font-heading text-[clamp(3rem,7.5vw,7rem)] leading-[.95] uppercase"
+      >
         {title}
-      </div>
+      </Reveal>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,2.3fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <div className="overflow-hidden bg-black">{media}</div>
+          <Reveal immediate delay={0.1} className="overflow-hidden bg-black">
+            {media}
+          </Reveal>
           <div className="mt-5 flex flex-wrap items-start justify-between gap-x-6 gap-y-3 text-2xl leading-tight sm:text-3xl">
             <div className="max-w-lg">{tagline}</div>
             <div>{social}</div>
           </div>
         </div>
-        <div className="flex min-w-0 flex-col gap-6">
+        <Reveal immediate delay={0.2} className="flex min-w-0 flex-col gap-6">
           {asideMedia && (
             <div className="aspect-[1.4] overflow-hidden [&_img]:size-full [&_img]:object-cover">
               {asideMedia}
@@ -82,7 +88,7 @@ function LandingHero({
           {actions && (
             <div className="mt-auto flex flex-wrap gap-3">{actions}</div>
           )}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -116,11 +122,11 @@ function PromoSection({
         {artwork}
       </div>
       <div className={cn(container, "relative py-16 lg:py-20")}>
-        <div className="max-w-2xl space-y-6">
+        <Reveal className="max-w-2xl space-y-6">
           <div className={heading}>{title}</div>
           <div className="text-lg leading-tight">{description}</div>
           {actions && <div>{actions}</div>}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -135,9 +141,11 @@ function ContentSection({
 }: Omit<SectionProps, "title"> & { title: Slot; align?: "center" | "left" }) {
   return (
     <section className={cn(container, "py-16 lg:py-20", className)} {...props}>
-      <div className={cn(heading, "mb-9", align === "center" && "text-center")}>
+      <Reveal
+        className={cn(heading, "mb-9", align === "center" && "text-center")}
+      >
         {title}
-      </div>
+      </Reveal>
       {children}
     </section>
   )
@@ -165,10 +173,12 @@ function EventCard({
 }) {
   return (
     <article className={cn("min-w-0 text-center", className)} {...props}>
-      <div className="aspect-[1.65] overflow-hidden bg-card [&_img]:size-full [&_img]:object-cover">
-        {media}
-      </div>
-      <div className="mt-3 text-3xl leading-tight">{title}</div>
+      <Reveal>
+        <div className="aspect-[1.65] overflow-hidden bg-card [&_img]:size-full [&_img]:object-cover">
+          {media}
+        </div>
+        <div className="mt-3 text-3xl leading-tight">{title}</div>
+      </Reveal>
     </article>
   )
 }
@@ -200,13 +210,15 @@ function Feature({
       className={cn("flex items-start gap-5 text-lg leading-tight", className)}
       {...props}
     >
-      <span
-        aria-hidden="true"
-        className="flex size-12 shrink-0 items-center justify-center bg-primary text-primary-foreground"
-      >
-        {icon}
-      </span>
-      <div>{children}</div>
+      <Reveal className="flex items-start gap-5">
+        <span
+          aria-hidden="true"
+          className="flex size-12 shrink-0 items-center justify-center bg-primary text-primary-foreground"
+        >
+          {icon}
+        </span>
+        <div>{children}</div>
+      </Reveal>
     </div>
   )
 }
@@ -221,10 +233,12 @@ function ReviewSection({
     <section className={cn("overflow-hidden", className)} {...props}>
       <div className="bg-primary text-primary-foreground">
         <div className={cn(container, "pt-16 pb-24")}>
-          <div className={heading}>{title}</div>
-          <div className="mt-6 max-w-2xl text-lg leading-tight">
-            {description}
-          </div>
+          <Reveal>
+            <div className={heading}>{title}</div>
+            <div className="mt-6 max-w-2xl text-lg leading-tight">
+              {description}
+            </div>
+          </Reveal>
         </div>
       </div>
       <div className="relative -mt-12">{children}</div>
