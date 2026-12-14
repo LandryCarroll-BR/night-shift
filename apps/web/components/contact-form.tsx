@@ -112,11 +112,11 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
         </div>
         {field("email", "Email Address", "email", true)}
         {field("phone", "Phone Number", "tel")}
+        {field("date", "Date of your event", "date")}
         <div className="grid gap-7 sm:grid-cols-2">
-          {field("date", "Date of your event", "date")}
           {field("time", "Start time of your event", "time")}
+          {field("endTime", "End time of your event", "time")}
         </div>
-        {field("endTime", "End time of your event", "time")}
         <Field>
           <FieldLabel
             htmlFor={`${formId}-details`}
