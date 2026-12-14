@@ -32,8 +32,7 @@ const images = [
   "https://images.pexels.com/photos/1190297/pexels-photo-1190297.jpeg?auto=compress&cs=tinysrgb&w=900",
   "https://images.pexels.com/photos/1540406/pexels-photo-1540406.jpeg?auto=compress&cs=tinysrgb&w=900",
 ]
-const linkStyle =
-  "transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+const linkStyle = "landing-text-link"
 const brand = <SiteLogo />
 
 export default function Page({ year }: { year: number }) {
@@ -92,7 +91,7 @@ export default function Page({ year }: { year: number }) {
             social={
               <a
                 href="https://www.instagram.com/tooflyband/"
-                className="inline-flex items-center gap-2 underline underline-offset-4"
+                className="landing-text-link inline-flex items-center gap-2 underline underline-offset-4"
               >
                 <RiInstagramLine aria-hidden="true" /> @tooflyband
               </a>
@@ -217,9 +216,15 @@ export default function Page({ year }: { year: number }) {
           brand={brand}
           navigation={
             <>
-              <a href="#about">About</a>
-              <a href="#reviews">Reviews</a>
-              <a href="#contact">Contact</a>
+              <a className={linkStyle} href="#about">
+                About
+              </a>
+              <a className={linkStyle} href="#reviews">
+                Reviews
+              </a>
+              <a className={linkStyle} href="#contact">
+                Contact
+              </a>
             </>
           }
           social={

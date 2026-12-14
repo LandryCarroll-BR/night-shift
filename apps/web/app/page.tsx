@@ -91,7 +91,7 @@ async function Home() {
     items?.map(
       (item, i) =>
         prismic.isFilled.link(item.link) && (
-          <PrismicLink key={i} field={item.link} />
+          <PrismicLink key={i} field={item.link} className="landing-text-link" />
         )
     )
   return (

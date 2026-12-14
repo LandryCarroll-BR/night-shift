@@ -225,6 +225,30 @@
   color: #fafafa;
 }
 
+.landing-text-link {
+  background-image: linear-gradient(var(--primary), var(--primary));
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0 3px;
+  transition: background-size 200ms ease;
+}
+
+.landing-text-link:hover,
+.landing-text-link:focus-visible {
+  background-size: 100% 3px;
+}
+
+.landing-text-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-text-link {
+    transition: none;
+  }
+}
+
 .landing-spotlight {
   position: fixed;
   inset: 0;
