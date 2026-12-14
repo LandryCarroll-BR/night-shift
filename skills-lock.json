@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "prismic": {
+      "commit": "422fdb4066fe30aa9f5d4a191057dc863cb7e883",
+      "computedHash": "00b425f71249250a807ac6c199653999d3535eb1d451f6e92a761c56cbfb6f62",
+      "skillPath": "skills/prismic/SKILL.md",
+      "source": "prismicio/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
