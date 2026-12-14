@@ -29,7 +29,9 @@ function HeroVideo({
 
   if (!mounted) {
     return (
-      <div className={cn("block aspect-video w-full overflow-hidden", className)}>
+      <div
+        className={cn("block aspect-video w-full overflow-hidden", className)}
+      >
         {props.poster && (
           <img src={props.poster} alt="" className="size-full object-cover" />
         )}
