@@ -42,7 +42,7 @@ export default function LandingHero({
           prismic.isFilled.link(p.social) ? (
             <PrismicLink
               field={p.social}
-              className="landing-text-link inline-flex items-center gap-2 underline underline-offset-4"
+              className="landing-text-link inline-flex items-center gap-2"
             >
               <RiInstagramLine aria-hidden="true" />
               {p.social.text}
