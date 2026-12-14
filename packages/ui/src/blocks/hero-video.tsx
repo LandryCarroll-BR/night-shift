@@ -48,6 +48,8 @@ function HeroVideo({
         slot="media"
         className="size-full object-cover"
         preload={props.preload ?? "metadata"}
+        playsInline
+        loop
       />
       <VideoPlayerControlBar>
         <VideoPlayerPlayButton />

@@ -43,7 +43,7 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
-        <div className="blink" />
+        <div className="blink mix-blend-multiply" />
       </body>
       <PrismicPreview repositoryName={repositoryName} />
       {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (

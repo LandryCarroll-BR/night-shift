@@ -80,7 +80,7 @@ function LandingHero({
         </div>
         <Reveal immediate delay={0.2} className="flex min-w-0 flex-col gap-6">
           {asideMedia && (
-            <div className="aspect-[1.4] overflow-hidden mix-blend-exclusion [&_img]:size-full [&_img]:object-cover">
+            <div className="aspect-[1.4] overflow-hidden [&_img]:size-full [&_img]:object-cover">
               {asideMedia}
             </div>
           )}

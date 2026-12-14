@@ -273,7 +273,7 @@
   top: -110%;
   width: 300%;
   z-index: 1;
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 .blink:after {
@@ -290,5 +290,5 @@
   top: -110%;
   width: 300%;
   z-index: 1;
-  opacity: 0.5;
+  opacity: 0.6;
 }
