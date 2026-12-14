@@ -46,7 +46,7 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
-type HomePageDocumentDataSlicesSlice = never
+type HomePageDocumentDataSlicesSlice = LandingHeroSlice | PromoSlice | EventsAndFeaturesSlice | ReviewsSlice | ContactSlice
 
 /**
  * Content for Home Page documents
@@ -106,7 +106,312 @@ interface HomePageDocumentData {
  */
 export type HomePageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomePageDocumentData>, "home_page", Lang>;
 
-export type AllDocumentTypes = HomePageDocument;
+/**
+ * Content for Review documents
+ */
+interface ReviewDocumentData {
+	/**
+	 * Quote field in *Review*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: review.quote
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	quote: prismic.KeyTextField;
+	
+	/**
+	 * Attribution field in *Review*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: review.attribution
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	attribution: prismic.KeyTextField;
+}
+
+/**
+ * Review document from Prismic
+ *
+ * - **API ID**: `review`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ReviewDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ReviewDocumentData>, "review", Lang>;
+
+/**
+ * Item in *Site Settings → Navigation*
+ */
+export interface SiteSettingsDocumentDataNavigationItem {
+	/**
+	 * Link field in *Site Settings → Navigation*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.navigation[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Item in *Site Settings → Footer Navigation*
+ */
+export interface SiteSettingsDocumentDataFooterNavigationItem {
+	/**
+	 * Link field in *Site Settings → Footer Navigation*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.footer_navigation[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Content for Site Settings documents
+ */
+interface SiteSettingsDocumentData {
+	/**
+	 * Brand field in *Site Settings*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.brand
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	brand: prismic.KeyTextField;
+	
+	/**
+	 * Footer Text field in *Site Settings*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.footer_text
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	footer_text: prismic.KeyTextField;
+	
+	/**
+	 * Social field in *Site Settings*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.social
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	social: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Navigation field in *Site Settings*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.navigation[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	navigation: prismic.GroupField<Simplify<SiteSettingsDocumentDataNavigationItem>>;
+	
+	/**
+	 * Footer Navigation field in *Site Settings*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.footer_navigation[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	footer_navigation: prismic.GroupField<Simplify<SiteSettingsDocumentDataFooterNavigationItem>>;
+}
+
+/**
+ * Site Settings document from Prismic
+ *
+ * - **API ID**: `site_settings`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type SiteSettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SiteSettingsDocumentData>, "site_settings", Lang>;
+
+export type AllDocumentTypes = HomePageDocument | ReviewDocument | SiteSettingsDocument;
+
+/**
+ * Primary content in *Contact → Default → Primary*
+ */
+export interface ContactSliceDefaultPrimary {
+	/**
+	 * Title field in *Contact → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Description field in *Contact → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Action field in *Contact → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: contact.default.primary.action
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Default variation for Contact Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ContactSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Contact*
+ */
+type ContactSliceVariation = ContactSliceDefault
+
+/**
+ * Contact Shared Slice
+ *
+ * - **API ID**: `contact`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContactSlice = prismic.SharedSlice<"contact", ContactSliceVariation>;
+
+/**
+ * Item in *Events and Features → Default → Primary → Events*
+ */
+export interface EventsAndFeaturesSliceDefaultPrimaryEventsItem {
+	/**
+	 * Title field in *Events and Features → Default → Primary → Events*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: events_and_features.default.primary.events[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Image field in *Events and Features → Default → Primary → Events*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: events_and_features.default.primary.events[].image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+}
+
+/**
+ * Item in *Events and Features → Default → Primary → Features*
+ */
+export interface EventsAndFeaturesSliceDefaultPrimaryFeaturesItem {
+	/**
+	 * Text field in *Events and Features → Default → Primary → Features*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: events_and_features.default.primary.features[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+	
+	/**
+	 * Icon field in *Events and Features → Default → Primary → Features*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: events_and_features.default.primary.features[].icon
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	icon: prismic.SelectField<"Heart" | "Music" | "Sparkles" | "Flight">;
+}
+
+/**
+ * Primary content in *Events and Features → Default → Primary*
+ */
+export interface EventsAndFeaturesSliceDefaultPrimary {
+	/**
+	 * Title field in *Events and Features → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: events_and_features.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Events field in *Events and Features → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: events_and_features.default.primary.events[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	events: prismic.GroupField<Simplify<EventsAndFeaturesSliceDefaultPrimaryEventsItem>>;
+	
+	/**
+	 * Features field in *Events and Features → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: events_and_features.default.primary.features[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	features: prismic.GroupField<Simplify<EventsAndFeaturesSliceDefaultPrimaryFeaturesItem>>;
+}
+
+/**
+ * Default variation for Events and Features Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EventsAndFeaturesSliceDefault = prismic.SharedSliceVariation<"default", Simplify<EventsAndFeaturesSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Events and Features*
+ */
+type EventsAndFeaturesSliceVariation = EventsAndFeaturesSliceDefault
+
+/**
+ * Events and Features Shared Slice
+ *
+ * - **API ID**: `events_and_features`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type EventsAndFeaturesSlice = prismic.SharedSlice<"events_and_features", EventsAndFeaturesSliceVariation>;
 
 /**
  * Primary content in *HeroSection → Default → Primary*
@@ -176,6 +481,265 @@ type HeroSectionSliceVariation = HeroSectionSliceDefault
  */
 export type HeroSectionSlice = prismic.SharedSlice<"hero_section", HeroSectionSliceVariation>;
 
+/**
+ * Primary content in *Landing Hero → Default → Primary*
+ */
+export interface LandingHeroSliceDefaultPrimary {
+	/**
+	 * Title field in *Landing Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: landing_hero.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Video field in *Landing Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: landing_hero.default.primary.video
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	video: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Poster field in *Landing Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: landing_hero.default.primary.poster
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	poster: prismic.ImageField<never>;
+	
+	/**
+	 * Aside Image field in *Landing Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: landing_hero.default.primary.aside_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	aside_image: prismic.ImageField<never>;
+	
+	/**
+	 * Description field in *Landing Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: landing_hero.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Tagline field in *Landing Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: landing_hero.default.primary.tagline
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	tagline: prismic.RichTextField;
+	
+	/**
+	 * Social field in *Landing Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: landing_hero.default.primary.social
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	social: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Primary Action field in *Landing Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: landing_hero.default.primary.primary_action
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	primary_action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Secondary Action field in *Landing Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: landing_hero.default.primary.secondary_action
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	secondary_action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Default variation for Landing Hero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LandingHeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<LandingHeroSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Landing Hero*
+ */
+type LandingHeroSliceVariation = LandingHeroSliceDefault
+
+/**
+ * Landing Hero Shared Slice
+ *
+ * - **API ID**: `landing_hero`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LandingHeroSlice = prismic.SharedSlice<"landing_hero", LandingHeroSliceVariation>;
+
+/**
+ * Primary content in *Promo → Default → Primary*
+ */
+export interface PromoSliceDefaultPrimary {
+	/**
+	 * Title field in *Promo → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: promo.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Description field in *Promo → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: promo.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Action field in *Promo → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: promo.default.primary.action
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	action: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Artwork field in *Promo → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: promo.default.primary.artwork
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	artwork: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for Promo Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PromoSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PromoSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Promo*
+ */
+type PromoSliceVariation = PromoSliceDefault
+
+/**
+ * Promo Shared Slice
+ *
+ * - **API ID**: `promo`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PromoSlice = prismic.SharedSlice<"promo", PromoSliceVariation>;
+
+/**
+ * Item in *Reviews → Default → Primary → Review Items*
+ */
+export interface ReviewsSliceDefaultPrimaryReviewItemsItem {
+	/**
+	 * Review field in *Reviews → Default → Primary → Review Items*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: reviews.default.primary.review_items[].review
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	review: ContentRelationshipFieldWithData<[{"fields":["quote","attribution"],"id":"review"}]>;
+}
+
+/**
+ * Primary content in *Reviews → Default → Primary*
+ */
+export interface ReviewsSliceDefaultPrimary {
+	/**
+	 * Title field in *Reviews → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: reviews.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Description field in *Reviews → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: reviews.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Review Items field in *Reviews → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: reviews.default.primary.review_items[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	review_items: prismic.GroupField<Simplify<ReviewsSliceDefaultPrimaryReviewItemsItem>>;
+}
+
+/**
+ * Default variation for Reviews Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ReviewsSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ReviewsSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Reviews*
+ */
+type ReviewsSliceVariation = ReviewsSliceDefault
+
+/**
+ * Reviews Shared Slice
+ *
+ * - **API ID**: `reviews`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ReviewsSlice = prismic.SharedSlice<"reviews", ReviewsSliceVariation>;
+
 declare module "@prismicio/client" {
 	interface CreateClient {
 		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
@@ -194,11 +758,40 @@ declare module "@prismicio/client" {
 			HomePageDocument,
 			HomePageDocumentData,
 			HomePageDocumentDataSlicesSlice,
+			ReviewDocument,
+			ReviewDocumentData,
+			SiteSettingsDocument,
+			SiteSettingsDocumentData,
+			SiteSettingsDocumentDataNavigationItem,
+			SiteSettingsDocumentDataFooterNavigationItem,
 			AllDocumentTypes,
+			ContactSlice,
+			ContactSliceDefaultPrimary,
+			ContactSliceVariation,
+			ContactSliceDefault,
+			EventsAndFeaturesSlice,
+			EventsAndFeaturesSliceDefaultPrimaryEventsItem,
+			EventsAndFeaturesSliceDefaultPrimaryFeaturesItem,
+			EventsAndFeaturesSliceDefaultPrimary,
+			EventsAndFeaturesSliceVariation,
+			EventsAndFeaturesSliceDefault,
 			HeroSectionSlice,
 			HeroSectionSliceDefaultPrimary,
 			HeroSectionSliceVariation,
-			HeroSectionSliceDefault
+			HeroSectionSliceDefault,
+			LandingHeroSlice,
+			LandingHeroSliceDefaultPrimary,
+			LandingHeroSliceVariation,
+			LandingHeroSliceDefault,
+			PromoSlice,
+			PromoSliceDefaultPrimary,
+			PromoSliceVariation,
+			PromoSliceDefault,
+			ReviewsSlice,
+			ReviewsSliceDefaultPrimaryReviewItemsItem,
+			ReviewsSliceDefaultPrimary,
+			ReviewsSliceVariation,
+			ReviewsSliceDefault
 		}
 	}
 }

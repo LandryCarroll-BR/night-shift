@@ -8,13 +8,14 @@ import { repositoryName } from "@/lib/prismicio"
 
 const instrumentSerifHeading = Poppins({
   subsets: ["latin"],
-  weight: ["900"],
+  weight: ["400", "900"],
   variable: "--font-heading",
 })
 
 const instrumentSans = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-sans",
+  weight: ["700"],
 })
 
 export default function RootLayout({
@@ -36,6 +37,7 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        <div className="blink" />
       </body>
       <PrismicPreview repositoryName={repositoryName} />
     </html>
