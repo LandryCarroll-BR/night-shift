@@ -216,7 +216,7 @@
 /* Landing page surfaces stay independent of the active shadcn theme. */
 :root {
   --landing-background: #000106;
-  --landing-glow: #0c0f30;
+  --landing-glow: #101543;
 }
 
 @utility bg-landing {

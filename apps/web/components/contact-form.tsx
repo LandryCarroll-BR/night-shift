@@ -138,12 +138,7 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
           <p role="status" aria-live="polite">
             {state.message}
           </p>
-          <Button
-            type="submit"
-            size="lg"
-            disabled={pending}
-            className="rounded-lg"
-          >
+          <Button type="submit" size="lg" disabled={pending}>
             {pending ? "Sending…" : "Submit"}
           </Button>
         </div>

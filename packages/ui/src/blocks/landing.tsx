@@ -86,7 +86,7 @@ function LandingHero({
           )}
           <div className="max-w-prose text-lg leading-[1.2]">{description}</div>
           {actions && (
-            <div className="mt-auto flex flex-wrap gap-3">{actions}</div>
+            <div className="flex flex-wrap gap-3">{actions}</div>
           )}
         </Reveal>
       </div>
