@@ -17,7 +17,7 @@ export const defaultSocialLinks: SocialLink[] = [
 export function getSocialLinks(
   settings: prismic.Content.SiteSettingsDocument | null
 ): SocialLink[] {
-  const links =
+  return (
     settings?.data.social_links?.flatMap(({ platform, link }) => {
       const href = prismic.asLink(link)
       return platform && href
@@ -30,16 +30,5 @@ export function getSocialLinks(
           ]
         : []
     }) ?? []
-  if (links.length) return links
-  const legacy = settings?.data.social
-  const href = legacy && prismic.asLink(legacy)
-  return href
-    ? [
-        {
-          platform: "Instagram",
-          href,
-          target: "target" in legacy ? legacy.target : undefined,
-        },
-      ]
-    : []
+  )
 }

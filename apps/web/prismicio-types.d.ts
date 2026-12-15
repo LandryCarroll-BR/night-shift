@@ -226,17 +226,6 @@ interface SiteSettingsDocumentData {
 	footer_text: prismic.KeyTextField;
 	
 	/**
-	 * Social field in *Site Settings*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: site_settings.social
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	social: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-	
-	/**
 	 * Navigation field in *Site Settings*
 	 *
 	 * - **Field Type**: Group
@@ -580,16 +569,6 @@ export interface LandingHeroSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	tagline: prismic.RichTextField;
-	
-	/**
-	 * Social field in *Landing Hero → Default → Primary*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: landing_hero.default.primary.social
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	social: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 	
 	/**
 	 * Primary Action field in *Landing Hero → Default → Primary*

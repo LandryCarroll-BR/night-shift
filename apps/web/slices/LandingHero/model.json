@@ -51,14 +51,6 @@
           },
           "type": "StructuredText"
         },
-        "social": {
-          "config": {
-            "allowTargetBlank": true,
-            "allowText": true,
-            "label": "Social"
-          },
-          "type": "Link"
-        },
         "primary_action": {
           "config": {
             "allowTargetBlank": true,

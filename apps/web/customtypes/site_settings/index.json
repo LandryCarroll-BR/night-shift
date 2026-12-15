@@ -15,14 +15,6 @@
         },
         "type": "Text"
       },
-      "social": {
-        "config": {
-          "allowTargetBlank": true,
-          "allowText": true,
-          "label": "Social"
-        },
-        "type": "Link"
-      },
       "navigation": {
         "config": {
           "fields": {

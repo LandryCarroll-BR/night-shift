@@ -5,7 +5,6 @@ import {
   PrismicRichText,
   type SliceComponentProps,
 } from "@prismicio/react"
-import { RiInstagramLine } from "@remixicon/react"
 import { LandingHero as Hero } from "@workspace/ui/blocks/landing"
 import { HeroVideo } from "@workspace/ui/blocks/hero-video"
 import { SocialLinks } from "@/components/social-links"
@@ -47,14 +46,6 @@ export default function LandingHero({
         social={
           context?.socialLinks?.length ? (
             <SocialLinks links={context.socialLinks} />
-          ) : prismic.isFilled.link(p.social) ? (
-            <PrismicLink
-              field={p.social}
-              className="landing-text-link inline-flex items-center gap-2"
-            >
-              <RiInstagramLine aria-hidden="true" />
-              {p.social.text}
-            </PrismicLink>
           ) : null
         }
         actions={
