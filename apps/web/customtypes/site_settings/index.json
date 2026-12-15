@@ -54,6 +54,28 @@
           "label": "Footer Navigation"
         },
         "type": "Group"
+      },
+      "social_links": {
+        "type": "Group",
+        "config": {
+          "label": "Social Links",
+          "fields": {
+            "platform": {
+              "type": "Select",
+              "config": {
+                "label": "Platform",
+                "options": ["Facebook", "YouTube", "Instagram", "TikTok"]
+              }
+            },
+            "link": {
+              "type": "Link",
+              "config": {
+                "label": "Link",
+                "allowTargetBlank": true
+              }
+            }
+          }
+        }
       }
     }
   },
