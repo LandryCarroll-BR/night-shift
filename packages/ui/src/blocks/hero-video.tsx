@@ -50,6 +50,8 @@ function HeroVideo({
         preload={props.preload ?? "metadata"}
         playsInline
         loop
+        autoPlay
+        muted
       />
       <VideoPlayerControlBar>
         <VideoPlayerPlayButton />
