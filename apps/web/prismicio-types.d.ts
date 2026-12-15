@@ -175,6 +175,31 @@ export interface SiteSettingsDocumentDataFooterNavigationItem {
 }
 
 /**
+ * Item in *Site Settings → Social Links*
+ */
+export interface SiteSettingsDocumentDataSocialLinksItem {
+	/**
+	 * Platform field in *Site Settings → Social Links*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.social_links[].platform
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	platform: prismic.SelectField<"Facebook" | "YouTube" | "Instagram" | "TikTok">;
+	
+	/**
+	 * Link field in *Site Settings → Social Links*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.social_links[].link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Content for Site Settings documents
  */
 interface SiteSettingsDocumentData {
@@ -232,6 +257,17 @@ interface SiteSettingsDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	footer_navigation: prismic.GroupField<Simplify<SiteSettingsDocumentDataFooterNavigationItem>>;
+	
+	/**
+	 * Social Links field in *Site Settings*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: site_settings.social_links[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	social_links: prismic.GroupField<Simplify<SiteSettingsDocumentDataSocialLinksItem>>;
 }
 
 /**
@@ -764,6 +800,7 @@ declare module "@prismicio/client" {
 			SiteSettingsDocumentData,
 			SiteSettingsDocumentDataNavigationItem,
 			SiteSettingsDocumentDataFooterNavigationItem,
+			SiteSettingsDocumentDataSocialLinksItem,
 			AllDocumentTypes,
 			ContactSlice,
 			ContactSliceDefaultPrimary,

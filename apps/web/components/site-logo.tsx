@@ -3,7 +3,7 @@ import Image from "next/image"
 export function SiteLogo() {
   return (
     <a href="#top" aria-label="Too Fly, home" className="inline-block">
-      <Image src="/too-fly-logo-sharp.svg" alt="" width={100} height={58} priority />
+      <Image src="/tf-circle-logo.svg" alt="" width={72} height={72} priority />
     </a>
   )
 }
@@ -11,11 +11,11 @@ export function SiteLogo() {
 export function LogoArtwork() {
   return (
     <Image
-      src="/too-fly-logo.svg"
+      src="/tf-circle-logo.svg"
       alt=""
       width={600}
-      height={346}
-      className="w-full max-w-[600px]"
+      height={600}
+      className="h-full w-auto max-w-none shrink-0"
     />
   )
 }

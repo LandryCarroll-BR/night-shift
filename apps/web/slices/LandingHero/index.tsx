@@ -8,11 +8,17 @@ import {
 import { RiInstagramLine } from "@remixicon/react"
 import { LandingHero as Hero } from "@workspace/ui/blocks/landing"
 import { HeroVideo } from "@workspace/ui/blocks/hero-video"
+import { SocialLinks } from "@/components/social-links"
+import type { SocialLink } from "@/lib/social-links"
 import { buttonVariants } from "@workspace/ui/components/button"
 
 export default function LandingHero({
   slice,
-}: SliceComponentProps<prismic.Content.LandingHeroSlice>) {
+  context,
+}: SliceComponentProps<
+  prismic.Content.LandingHeroSlice,
+  { socialLinks: SocialLink[] } | undefined
+>) {
   const p = slice.primary
   const video = prismic.asLink(p.video)
   return (
@@ -39,7 +45,9 @@ export default function LandingHero({
         description={<PrismicRichText field={p.description} />}
         tagline={<PrismicRichText field={p.tagline} />}
         social={
-          prismic.isFilled.link(p.social) ? (
+          context?.socialLinks.length ? (
+            <SocialLinks links={context.socialLinks} />
+          ) : prismic.isFilled.link(p.social) ? (
             <PrismicLink
               field={p.social}
               className="landing-text-link inline-flex items-center gap-2"

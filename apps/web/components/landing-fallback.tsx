@@ -1,7 +1,8 @@
+import { SocialLinks } from "@/components/social-links"
+import { defaultSocialLinks } from "@/lib/social-links"
 import { ContactForm } from "@/components/contact-form"
 import { LandingSpotlight } from "@/components/landing-spotlight"
 import {
-  RiInstagramLine,
   RiMusic2Line,
   RiSparklingLine,
   RiHeart3Line,
@@ -88,14 +89,7 @@ export default function Page({ year }: { year: number }) {
                 travel!
               </p>
             }
-            social={
-              <a
-                href="https://www.instagram.com/tooflyband/"
-                className="landing-text-link inline-flex items-center gap-2 underline underline-offset-4"
-              >
-                <RiInstagramLine aria-hidden="true" /> @tooflyband
-              </a>
-            }
+            social={<SocialLinks links={defaultSocialLinks} />}
             actions={
               <>
                 <a className={buttonVariants({ size: "lg" })} href="#contact">
@@ -120,8 +114,9 @@ export default function Page({ year }: { year: number }) {
             title={<h2>Clear for take off</h2>}
             description={
               <p>
-                From the first song to the last dance, we bring the energy, the
-                music, and the moments that make a celebration unforgettable.
+                The seasoned musicians of Too Fly blend the biggest hits of the
+                2000s to today with crowd-pleasing classics, guaranteeing every
+                celebration is a night to remember.
               </p>
             }
             actions={
@@ -227,14 +222,7 @@ export default function Page({ year }: { year: number }) {
               </a>
             </>
           }
-          social={
-            <a
-              href="https://www.instagram.com/tooflyband/"
-              aria-label="Too Fly on Instagram"
-            >
-              <RiInstagramLine />
-            </a>
-          }
+          social={<SocialLinks links={defaultSocialLinks} />}
         >
           © {year} Too Fly. All rights reserved.
         </SiteFooter>

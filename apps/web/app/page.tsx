@@ -3,7 +3,6 @@ import * as prismic from "@prismicio/client"
 import { PrismicLink, SliceZone } from "@prismicio/react"
 import { cacheTagPrismicPages, getPreviewRef } from "@prismicio/next"
 import { cacheLife, cacheTag } from "next/cache"
-import { RiInstagramLine } from "@remixicon/react"
 import { SiteHeader, SiteFooter } from "@workspace/ui/blocks/landing"
 import { createClient } from "@/lib/prismicio"
 import { components } from "@/slices"
@@ -12,6 +11,8 @@ import { SiteLogo } from "@/components/site-logo"
 import { LandingSpotlight } from "@/components/landing-spotlight"
 import type { Metadata } from "next"
 import { LandingAnalytics } from "@/components/landing-analytics"
+import { SocialLinks } from "@/components/social-links"
+import { defaultSocialLinks, getSocialLinks } from "@/lib/social-links"
 
 const siteUrl = "https://tooflypartyband.com"
 const defaultTitle = "Too Fly | Louisiana Party Band"
@@ -57,21 +58,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MusicGroup",
-    name: "Too Fly",
-    url: siteUrl,
-    sameAs: ["https://www.instagram.com/tooflyband/"],
-  }
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
       <LandingAnalytics />
       <Suspense fallback={null}>
         <Home />
@@ -82,7 +70,29 @@ export default function Page() {
 
 async function Home() {
   const { page, settings } = await getContent(await getPreviewRef())
-  if (!page) return <LandingFallback year={await getYear()} />
+  const socialLinks = page ? getSocialLinks(settings) : defaultSocialLinks
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    name: "Too Fly",
+    url: siteUrl,
+    sameAs: socialLinks.map(({ href }) => href),
+  }
+  const structuredData = (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+      }}
+    />
+  )
+  if (!page)
+    return (
+      <>
+        {structuredData}
+        <LandingFallback year={await getYear()} />
+      </>
+    )
   const brand = <SiteLogo />
   const navigation = (
     items:
@@ -91,11 +101,16 @@ async function Home() {
     items?.map(
       (item, i) =>
         prismic.isFilled.link(item.link) && (
-          <PrismicLink key={i} field={item.link} className="landing-text-link" />
+          <PrismicLink
+            key={i}
+            field={item.link}
+            className="landing-text-link"
+          />
         )
     )
   return (
     <div id="top" className="bg-landing min-h-svh">
+      {structuredData}
       <LandingSpotlight />
       <div data-analytics-location="header">
         <SiteHeader
@@ -104,22 +119,17 @@ async function Home() {
         />
       </div>
       <main>
-        <SliceZone slices={page.data.slices} components={components} />
+        <SliceZone
+          slices={page.data.slices}
+          components={components}
+          context={{ socialLinks }}
+        />
       </main>
       <div data-analytics-location="footer">
         <SiteFooter
           brand={brand}
           navigation={navigation(settings?.data.footer_navigation)}
-          social={
-            settings && prismic.isFilled.link(settings.data.social) ? (
-              <PrismicLink
-                field={settings.data.social}
-                aria-label={settings.data.social.text || "Instagram"}
-              >
-                <RiInstagramLine aria-hidden="true" />
-              </PrismicLink>
-            ) : null
-          }
+          social={<SocialLinks links={socialLinks} />}
         >
           © {await getYear()} {settings?.data.footer_text}
         </SiteFooter>

@@ -17,8 +17,10 @@ export function LandingAnalytics() {
       const url = new URL(link.href, window.location.href)
       const external = url.origin !== window.location.origin
       const destination = external
-        ? url.hostname === "instagram.com" ||
-          url.hostname.endsWith(".instagram.com")
+        ? ["facebook.com", "youtube.com", "instagram.com", "tiktok.com"].some(
+            (domain) =>
+              url.hostname === domain || url.hostname.endsWith(`.${domain}`)
+          )
           ? "social"
           : "outbound"
         : url.hash === "#contact"

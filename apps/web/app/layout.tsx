@@ -10,6 +10,7 @@ import { GoogleAnalytics } from "@next/third-parties/google"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tooflypartyband.com"),
+  icons: { icon: "/tf-circle-logo.svg" },
 }
 
 const instrumentSerifHeading = Poppins({
