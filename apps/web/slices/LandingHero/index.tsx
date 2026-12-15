@@ -17,7 +17,7 @@ export default function LandingHero({
   context,
 }: SliceComponentProps<
   prismic.Content.LandingHeroSlice,
-  { socialLinks: SocialLink[] } | undefined
+  { socialLinks?: SocialLink[] } | undefined
 >) {
   const p = slice.primary
   const video = prismic.asLink(p.video)
@@ -45,7 +45,7 @@ export default function LandingHero({
         description={<PrismicRichText field={p.description} />}
         tagline={<PrismicRichText field={p.tagline} />}
         social={
-          context?.socialLinks.length ? (
+          context?.socialLinks?.length ? (
             <SocialLinks links={context.socialLinks} />
           ) : prismic.isFilled.link(p.social) ? (
             <PrismicLink
