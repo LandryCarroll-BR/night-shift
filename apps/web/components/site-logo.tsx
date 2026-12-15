@@ -15,7 +15,7 @@ export function LogoArtwork() {
       alt=""
       width={600}
       height={600}
-      className="h-full w-auto max-w-none shrink-0"
+      className="h-auto max-h-full w-full shrink-0 object-contain sm:h-full sm:w-auto sm:max-w-none"
     />
   )
 }
